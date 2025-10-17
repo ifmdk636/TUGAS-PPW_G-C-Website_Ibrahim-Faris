@@ -1,0 +1,266 @@
+@layout.app({ title: 'index' })
+@slot('meta')
+@vite(['/resources/css/home/style.css'])
+@endslot
+
+@slot('main')
+<div class="brand-container">
+  <div class="brand-text-container">
+    <h1 class="brand-text">Giovanie <span><br></span>&Charlie</h1>
+    <p class="motto-brand">Discover Your Unique Style.</p>
+  </div>
+</div>
+<section class="hero-section">
+    <!-- Slider di sebelah kiri -->
+    <div class="hero-section-left">
+        <div class="slider-container">
+            <div class="slide active">
+                <img src="/resources/assets/slider-images/1.png" class="image-left" alt="Hero Image 1" />
+            </div>
+            <div class="slide">
+                <img src="/resources/assets/slider-images/2.png" class="image-left" alt="Hero Image 2" />
+            </div>
+            <div class="slide">
+                <img src="/resources/assets/slider-images/3.png" class="image-left" alt="Hero Image 3" />
+            </div>
+            <!-- Navigasi Slider -->
+            <a class="prev" onclick="changeSlide(-1)">&#10094;</a>
+            <a class="next" onclick="changeSlide(1)">&#10095;</a>
+
+            <!-- DOT INDIKATOR SLIDER -->
+            <div class="dots-container">
+                <span class="dot active" onclick="currentSlide(1)"></span>
+                <span class="dot" onclick="currentSlide(2)"></span>
+                <span class="dot" onclick="currentSlide(3)"></span>
+            </div>
+        </div>
+    </div>
+    <!-- Dua gambar statis di sebelah kanan -->
+    <div class="hero-section-right-up">
+        <img src="/resources/assets/slider-images/4.png" class="image-right-up" alt="Right Top Image" />
+    </div>
+    <div class="hero-section-right-bottom">
+        <img src="/resources/assets/slider-images/5.png" class="image-right-bottom" alt="Right Bottom Image" />
+    </div>
+</section>
+
+<section class="main-content-section">
+    <div class="main-content">
+        <!-- Kolom kiri untuk gambar -->
+        <div class="main-content-images">
+            <div class="text-new-arrival">
+                <p class="new-arrival">
+                    NEW ARRIVAL
+                </p>
+            </div>
+
+            <!-- Wrapper untuk membatasi lebar 55% -->
+            <!-- FILTER PRODUK -->
+            <div class="products-wrapper">
+                <div class="products-container">
+                    <!-- Produk 1 -->
+                    <div class="product-item" data-category="men" data-name="Tas kerja kulit premium">
+                        <div class="image-new-arrival-1">
+                            <img src="Assets-2/tas-samping-pria-new-product-removebg-preview.png" class="image-arrival"
+                                alt="Product 1" />
+                        </div>
+                        <div class="text-new-arrival-1">
+                            <p class="test-lorem">
+                                Tas kerja berbahan kulit premium dengan desain klasik dan elegan. Dilengkapi banyak
+                                ruang penyimpanan sehingga cocok untuk membawa laptop, dokumen, maupun kebutuhan harian.
+                                Sangat pas untuk tampilan profesional maupun kasual.
+                            </p>
+                            <p class="price-main">
+                                Rp600.000
+                            </p>
+                            <button class="buy-now-main">BUY NOW</button>
+                        </div>
+                    </div>
+
+                    <!-- Produk 2 -->
+                    <div class="product-item" data-category="women" data-name="Tas wanita elegan">
+                        <div class="image-new-arrival-2">
+                            <img src="Assets-2/tas-wanita-3-new-product-removebg-preview.png" class="image-arrival"
+                                alt="Product 2" />
+                        </div>
+                        <div class="text-new-arrival-2">
+                            <p class="test-lorem-2">
+                                Tas wanita elegan berbahan kulit sintetis berkualitas, ringan dan praktis digunakan
+                                sehari-hari. Desain stylish dengan kompartemen rapi, cocok menemani aktivitas kerja,
+                                kuliah, atau sekadar hangout santai bersama teman.
+                            </p>
+                            <p class="price-main">
+                                Rp800.000
+                            </p>
+                            <button class="buy-now-main">BUY NOW</button>
+                        </div>
+                    </div>
+                    <!-- Produk 3 -->
+                    <div class="product-item" data-category="men" data-name="Kacamata aviator klasik">
+                        <div class="image-new-arrival-2">
+                            <img src="Assets-2/kacamata-p-new-product-2-removebg-preview.png" class="image-arrival"
+                                alt="Product 3" />
+                        </div>
+                        <div class="text-new-arrival-2">
+                            <p class="test-lorem-2">
+                                Kacamata aviator klasik dengan frame metal tipis dan lensa bening, memberikan kesan
+                                elegan sekaligus sporty. Cocok untuk melengkapi gaya kasual maupun formal, sekaligus
+                                memberi perlindungan optimal pada mata.
+                            </p>
+                            <p class="price-main">
+                                Rp800.000
+                            </p>
+                            <button class="buy-now-main">BUY NOW</button>
+                        </div>
+                    </div>
+                    <!-- Produk 4 -->
+                    <div class="product-item" data-category="women" data-name="Kacamata oversize">
+                        <div class="image-new-arrival-2">
+                            <img src="Assets-2/kacamata-p-new-product-3-removebg-preview.png" class="image-arrival"
+                                alt="Product 4" />
+                        </div>
+                        <div class="text-new-arrival-2">
+                            <p class="test-lorem-2">
+                                Kacamata oversize dengan bingkai kokoh dan lensa anti-UV, melindungi mata sekaligus
+                                memperkuat penampilan. Desain chic modern membuatnya cocok dipakai saat bepergian,
+                                hangout, maupun aktivitas luar ruangan penuh gaya.
+                            </p>
+                            <p class="price-main">
+                                Rp800.000
+                            </p>
+                            <button class="buy-now-main">BUY NOW</button>
+                        </div>
+                    </div>
+                    <!-- Produk 5 -->
+                    <div class="product-item" data-category="men" data-name="Jam tangan sporty">
+                        <div class="image-new-arrival-2">
+                            <img src="Assets-2/jam-p-new-product.webp" class="image-arrival" alt="Product 5" />
+                        </div>
+                        <div class="text-new-arrival-2">
+                            <p class="test-lorem-2">
+                                Jam tangan sporty kasual dengan angka bold dan strap karet fleksibel, nyaman dipakai
+                                sepanjang hari. Desain trendi sekaligus fungsional, menjadikannya pilihan tepat untuk
+                                gaya aktif maupun santai.
+                            </p>
+                            <p class="price-main">
+                                Rp800.000
+                            </p>
+                            <button class="buy-now-main">BUY NOW</button>
+                        </div>
+                    </div>
+                    <!-- Produk 6 -->
+                    <div class="product-item" data-category="women" data-name="Jam tangan analog minimalis">
+                        <div class="image-new-arrival-2">
+                            <img src="Assets-2/jam-p-new-product-2.webp" class="image-arrival" alt="Product 6" />
+                        </div>
+                        <div class="text-new-arrival-2">
+                            <p class="test-lorem-2">
+                                Jam tangan analog minimalis dengan dial simpel dan strap kulit premium, menghadirkan
+                                kesan elegan dalam setiap kesempatan. Cocok digunakan untuk aktivitas harian, acara
+                                formal, maupun pertemuan santai bergaya.
+                            </p>
+                            <p class="price-main">
+                                Rp800.000
+                            </p>
+                            <button class="buy-now-main">BUY NOW</button>
+                        </div>
+                    </div>
+                    <!-- Produk 7 -->
+                    <div class="product-item" data-category="kids" data-name="Tas sekolah anak">
+                        <div class="image-new-arrival-2">
+                            <img src="Assets-2/tas_anak-p-new_product-removebg-preview.png" class="image-arrival"
+                                alt="Product 7" />
+                        </div>
+                        <div class="text-new-arrival-2">
+                            <p class="test-lorem-2">
+                                Tas sekolah anak dengan desain karakter lucu dan warna ceria, berbahan ringan serta
+                                kuat. Dilengkapi banyak kantong untuk buku dan perlengkapan, membuat belajar lebih
+                                semangat dan menyenangkan setiap hari.
+                            </p>
+                            <p class="price-main">
+                                Rp800.000
+                            </p>
+                            <button class="buy-now-main">BUY NOW</button>
+                        </div>
+                    </div>
+                    <!-- Produk 8 -->
+                    <div class="product-item" data-category="kids" data-name="Tas ransel mini anak">
+                        <div class="image-new-arrival-2">
+                            <img src="Assets-2/tas_anak-p-new-product-2-removebg-preview.png" class="image-arrival"
+                                alt="Product 8" />
+                        </div>
+                        <div class="text-new-arrival-2">
+                            <p class="test-lorem-2">
+                                Tas ransel mini anak dengan motif warna-warni unik, cocok untuk jalan-jalan maupun
+                                sekolah. Bahannya ringan, nyaman dipakai, serta memiliki ruang cukup luas menyimpan
+                                mainan, bekal, maupun perlengkapan favorit.
+                            </p>
+                            <p class="price-main">
+                                Rp800.000
+                            </p>
+                            <button class="buy-now-main">BUY NOW</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<script>
+    let slideIndex = 1;
+    
+    function changeSlide(n) {
+        showSlide(slideIndex += n);
+    }
+    
+    function currentSlide(n) {
+        showSlide(slideIndex = n);
+    }
+    
+    function showSlide(n) {
+        let slides = document.getElementsByClassName("slide");
+        let dots = document.getElementsByClassName("dot");
+        
+        if (n > slides.length) { slideIndex = 1; }
+        if (n < 1) { slideIndex = slides.length; }
+        
+        for (let i = 0; i < slides.length; i++) {
+            slides[i].classList.remove("active");
+        }
+        
+        for (let i = 0; i < dots.length; i++) {
+            dots[i].classList.remove("active");
+        }
+        
+        slides[slideIndex - 1].classList.add("active");
+        dots[slideIndex - 1].classList.add("active");
+    }
+
+    // Search functionality
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchInput = document.getElementById('gsearch');
+        const productItems = document.querySelectorAll('.product-item');
+
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+
+            productItems.forEach(item => {
+                // Get the product name from data-name attribute
+                const productName = item.getAttribute('data-name').toLowerCase();
+                // Get the product description from the paragraph inside the item
+                const descriptionElement = item.querySelector('.test-lorem, .test-lorem-2');
+                const productDescription = descriptionElement ? descriptionElement.textContent.toLowerCase() : '';
+
+                // Check if the search term is in the product name or description
+                if (productName.includes(searchTerm) || productDescription.includes(searchTerm)) {
+                    item.style.display = 'flex';
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        });
+    });
+</script>
+@endslot
+@end

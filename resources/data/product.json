@@ -1,0 +1,42 @@
+[
+  {
+    "image": "/public/Assets-2/tas-samping-pria-new-product-removebg-preview.png",
+    "title_Product": "Tas kerja kulit premium",
+    "price": 600000
+  },
+  {
+    "image": "/public/Assets-2/tas-wanita-3-new-product-removebg-preview.png",
+    "title_Product": "Tas wanita elegan",
+    "price": 800000
+  },
+  {
+    "image": "/public/Assets-2/kacamata-p-new-product-2-removebg-preview.png",
+    "title_Product": "Kacamata aviator klasik",
+    "price": 800000
+  },
+  {
+    "image": "/public/Assets-2/kacamata-p-new-product-3-removebg-preview.png",
+    "title_Product": "Kacamata oversize",
+    "price": 800000
+  },
+  {
+    "image": "/public/Assets-2/jam-p-new-product.webp",
+    "title_Product": "Jam tangan sporty",
+    "price": 800000
+  },
+  {
+    "image": "/public/Assets-2/jam-p-new-product-2.webp",
+    "title_Product": "Jam tangan analog minimalis",
+    "price": 800000
+  },
+  {
+    "image": "/public/Assets-2/tas_anak-p-new_product-removebg-preview.png",
+    "title_Product": "Tas sekolah anak",
+    "price": 800000
+  },
+  {
+    "image": "/public/Assets-2/tas_anak-p-new-product-2-removebg-preview.png",
+    "title_Product": "Tas ransel mini anak",
+    "price": 800000
+  }
+]

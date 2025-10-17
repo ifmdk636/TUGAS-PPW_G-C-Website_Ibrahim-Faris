@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" />  
+    <meta http-equiv="X-UA-Compatible" content="ie=edge">
+    <title>Document</title>
+</head>
+<body>
+    
+</body>
+</html>  
+  
+  <style>
+    /* ===== Search Result Styles ===== */
+    .search-results-container {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      right: 0;
+      background-color: #fff;
+      border: 1px solid #ddd;
+      border-top: none;
+      max-height: 320px;
+      overflow-y: auto;
+      z-index: 1000;
+      box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+      display: none;
+      border-radius: 0 0 8px 8px;
+    }
+
+    .search-loading, .search-no-results {
+      padding: 15px;
+      text-align: center;
+      color: #666;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .search-loading .material-symbols-outlined {
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+
+    .search-result-item {
+      display: flex;
+      align-items: center;
+      padding: 12px;
+      border-bottom: 1px solid #eee;
+      cursor: pointer;
+      transition: background-color 0.2s ease;
+      text-decoration: none;
+      color: inherit;
+      animation: fadeIn 0.3s ease forwards;
+    }
+
+    .search-result-item:hover {
+      background-color: #f0f0f0;
+    }
+
+    .search-result-item:last-child {
+      border-bottom: none;
+    }
+
+    .search-result-image {
+      width: 50px;
+      height: 50px;
+      object-fit: cover;
+      margin-right: 15px;
+      border-radius: 6px;
+      background-color: #f8f8f8;
+      flex-shrink: 0;
+    }
+
+    .search-result-info {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .search-result-name {
+      font-weight: bold;
+      color: #333;
+      font-size: 14px;
+      margin-bottom: 4px;
+    }
+
+    .search-result-price {
+      color: #e74c3c;
+      font-size: 14px;
+      font-weight: 500;
+    }
+
+    mark {
+      background-color: #ffeb3b;
+      color: inherit;
+      padding: 0;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-5px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @media (max-width: 768px) {
+      .search-result-image {
+        width: 45px;
+        height: 45px;
+        margin-right: 10px;
+      }
+
+      .search-result-name, .search-result-price {
+        font-size: 13px;
+      }
+    }
+  </style>
+
+
+</head>
+<body>
+<div class="navbar-mid">
+  <div class="navbar-wrapper">
+    <section class="container">
+      <nav class="navbar">
+        <!-- Logo kiri -->
+        <div class="logo">
+          <a href="#">G&C</a>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search" style="position: relative;">
+          <div class="search-icon">
+            <span class="material-symbols-outlined">
+                search
+            </span>
+          </div>
+          <input 
+            {{--  type="search"   --}}
+            placeholder="Cari Barang Favorit ..." 
+            class="search-bar" 
+            id="gsearch" 
+            name="gsearch" 
+            autocomplete="off"
+          > 
+        <div class="shopping-icon">
+          <span class="material-symbols-outlined">
+              shopping_cart
+          </span>
+        </div>
+          
+
+          <!-- Search Results -->
+          <div id="search-results" class="search-results-container">
+            <div id="search-loading" class="search-loading">
+              <span class="material-symbols-outlined">refresh</span>
+              <span>Mencari produk...</span>
+            </div>
+            <div id="search-no-results" class="search-no-results">
+              <span class="material-symbols-outlined">search_off</span>
+              <span>Produk tidak ditemukan</span>
+            </div>
+            <div id="search-items"></div>
+          </div>
+        </div>
+      </nav>  
+
+<div class="listing-pages">
+    <div class="list-products">
+        <a href="/men" class="listing-product">Men</a>
+    </div>
+    <div class="list-products">
+        <a href="/women" class="listing-product">Women</a>
+    </div>
+    <div class="about-us">
+        <a href="kid.html" class="about-us-text">Kids</a>
+    </div>
+</div>
+</section>
+</div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const searchInput = document.getElementById('gsearch');
+  const resultDiv = document.getElementById('search-results');
+  const loadingDiv = document.getElementById('search-loading');
+  const noResultsDiv = document.getElementById('search-no-results');
+  const itemsDiv = document.getElementById('search-items');
+
+  async function searchProducts() {
+    const searchValue = searchInput.value.trim().toLowerCase();
+
+    if (!searchValue) {
+      resultDiv.style.display = 'none';
+      return;
+    }
+
+    resultDiv.style.display = 'block';
+    loadingDiv.style.display = 'flex';
+    noResultsDiv.style.display = 'none';
+    itemsDiv.innerHTML = '';
+
+    try {
+      const response = await fetch('../../../resources/data/product.json');
+      if (!response.ok) throw new Error('Gagal mengambil data');
+      const data = await response.json();
+
+      const filtered = data.filter(p =>
+        p.title_Product.toLowerCase().includes(searchValue) ||
+        p.description.toLowerCase().includes(searchValue)
+      );
+
+      loadingDiv.style.display = 'none';
+
+      if (filtered.length === 0) {
+        noResultsDiv.style.display = 'flex';
+        return;
+      }
+
+      // Highlight kata pencarian
+      const highlight = (text) =>
+        text.replace(
+          new RegExp(`(${searchValue})`, 'gi'),
+          '<mark>$1</mark>'
+        );
+
+      itemsDiv.innerHTML = filtered.map(p => `
+        <a class="search-result-item" href="#">
+          <img src="${p.image}" alt="${p.title_Product}" class="search-result-image">
+          <div class="search-result-info">
+            <span class="search-result-name">${highlight(p.title_Product)}</span>
+            <span class="search-result-price">Rp ${Number(p.price).toLocaleString('id-ID')}</span>
+          </div>
+        </a>
+      `).join('');
+    } catch (err) {
+      console.error(err);
+      loadingDiv.style.display = 'none';
+      itemsDiv.innerHTML = '<div class="search-no-results">Terjadi kesalahan saat memuat data.</div>';
+    }
+  }
+
+  searchInput.addEventListener('input', searchProducts);
+
+  // Tutup hasil pencarian jika klik di luar
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('.search')) {
+      resultDiv.style.display = 'none';
+    }
+  });
+});
+</script>

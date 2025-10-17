@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Wishlist - G&C</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            font-family: 'Inter', sans-serif;
+        }
+        
+        .wishlist-item {
+            transition: all 0.3s ease;
+        }
+        
+        .wishlist-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        .fade-in {
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 1000;
+            animation: slideInRight 0.3s ease-out;
+        }
+        
+        @keyframes slideInRight {
+            from { transform: translateX(100%); }
+            to { transform: translateX(0); }
+        }
+        
+        .empty-state {
+            background-image: url("data:image/svg+xml,%3Csvg width='40' height='40' viewBox='0 0 40 40' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23e5e7eb' fill-opacity='0.3'%3E%3Cpath d='M0 40L40 0H20L0 20M40 40V20L20 40'/%3E%3C/g%3E%3C/svg%3E");
+        }
+    </style>
+</head>
+<body class="bg-gray-50 min-h-screen">
+    <!-- Header -->
+    <header class="bg-white shadow-sm sticky top-0 z-40">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <div class="flex items-center">
+                    <a href="/" class="text-2xl font-bold text-indigo-600">G&C</a>
+                </div>
+                <div class="flex items-center space-x-4">
+                    <a href="/products/men" class="text-gray-600 hover:text-indigo-600 transition-colors">Products</a>
+                    <div class="relative">
+                        <a href="/wishlist" class="text-pink-500 hover:text-pink-600 transition-colors">
+                            <i class="fas fa-heart text-xl"></i>
+                            <span id="wishlistCount" class="absolute -top-2 -right-2 bg-red-500 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+        <div class="mb-8">
+            <h1 class="text-3xl font-bold text-gray-900">My Wishlist</h1>
+            <p class="text-gray-600 mt-2">Produk yang Anda simpan untuk dibeli nanti</p>
+        </div>
+
+        <!-- Stats -->
+        <div class="bg-white rounded-lg shadow-sm p-6 mb-6">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-indigo-600" id="totalItems">0</div>
+                    <div class="text-sm text-gray-600">Total Item</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-green-500" id="totalValue">Rp0</div>
+                    <div class="text-sm text-gray-600">Total Nilai</div>
+                </div>
+                <div class="text-center">
+                    <div class="text-2xl font-bold text-yellow-500" id="oldestItem">-</div>
+                    <div class="text-sm text-gray-600">Item Terlama</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Wishlist Items -->
+        <div id="wishlistContainer" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+            <!-- Items will be dynamically inserted here -->
+        </div>
+
+        <!-- Empty State -->
+        <div id="emptyState" class="text-center py-16 empty-state">
+            <i class="fas fa-heart-broken text-6xl text-gray-300 mb-4"></i>
+            <h3 class="text-xl font-semibold text-gray-600 mb-2">Wishlist Anda kosong</h3>
+            <p class="text-gray-500 mb-6">Tambahkan produk yang Anda inginkan dari halaman produk!</p>
+            <a href="/products/men" class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-3 rounded-lg transition-colors inline-block">
+                <i class="fas fa-shopping-bag mr-2"></i>Lihat Produk
+            </a>
+        </div>
+    </main>
+
+    <!-- Toast Container -->
+    <div id="toastContainer"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            renderWishlist();
+            updateStats();
+            updateWishlistCounter();
+        });
+
+        // Render wishlist items
+        function renderWishlist() {
+            const container = document.getElementById('wishlistContainer');
+            const emptyState = document.getElementById('emptyState');
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            
+            if (wishlist.length === 0) {
+                container.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            
+            container.innerHTML = wishlist.map(item => createWishlistItem(item)).join('');
+            
+            // Add event listeners to the buttons
+            document.querySelectorAll('.buy-now-btn').forEach(btn => {
+                btn.addEventListener('click', handleBuyNow);
+            });
+            
+            document.querySelectorAll('.remove-btn').forEach(btn => {
+                btn.addEventListener('click', handleRemoveFromWishlist);
+            });
+        }
+
+        // Create wishlist item HTML
+        function createWishlistItem(item) {
+            const dateAdded = new Date(item.dateAdded);
+            const formattedDate = dateAdded.toLocaleDateString('id-ID', { 
+                year: 'numeric', 
+                month: 'long', 
+                day: 'numeric' 
+            });
+            
+            return `
+                <div class="wishlist-item bg-white rounded-lg shadow-sm overflow-hidden fade-in" data-id="${item.id}">
+                    <div class="p-5">
+                        <div class="flex justify-between items-start mb-4">
+                            <div class="text-sm text-gray-500">${item.brand}</div>
+                            <button class="remove-btn text-gray-400 hover:text-red-500 transition-colors">
+                                <i class="fas fa-times"></i>
+                            </button>
+                        </div>
+                        
+                        <div class="mb-4">
+                            <img src="${item.image}" alt="${item.name}" class="w-full h-48 object-contain">
+                        </div>
+                        
+                        <h3 class="text-lg font-semibold text-gray-900 mb-2">${item.name}</h3>
+                        
+                        <div class="flex justify-between items-center mb-4">
+                            <div class="text-xl font-bold text-indigo-600">${item.price}</div>
+                            <div class="text-xs text-gray-500">
+                                <i class="far fa-clock mr-1"></i>
+                                ${formattedDate}
+                            </div>
+                        </div>
+                        
+                        <button class="buy-now-btn w-full bg-indigo-600 hover:bg-indigo-700 text-white py-2 rounded-lg transition-colors">
+                            <i class="fas fa-shopping-cart mr-2"></i>Beli Sekarang
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Handle buy now button click
+        function handleBuyNow(event) {
+            const wishlistItem = event.target.closest('.wishlist-item');
+            const itemId = parseInt(wishlistItem.getAttribute('data-id'));
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            const product = wishlist.find(item => item.id === itemId);
+            
+            if (product) {
+                // Simpan data produk yang ingin dibeli
+                localStorage.setItem('pendingPurchase', JSON.stringify({
+                    name: product.name,
+                    price: product.price,
+                    brand: product.brand,
+                    image: product.image
+                }));
+                
+                // Cek login status
+                if (isLoggedIn()) {
+                    showToast('Memproses pembelian...', 'success');
+                    // Di sini bisa ditambahkan logika untuk melanjutkan ke halaman checkout
+                    // window.location.href = '/checkout';
+                } else {
+                    showToast('Silakan login terlebih dahulu', 'warning');
+                    setTimeout(() => {
+                        window.location.href = '/login';
+                    }, 1500);
+                }
+            }
+        }
+
+        // Handle remove from wishlist
+        function handleRemoveFromWishlist(event) {
+            const wishlistItem = event.target.closest('.wishlist-item');
+            const itemId = parseInt(wishlistItem.getAttribute('data-id'));
+            
+            if (confirm('Apakah Anda yakin ingin menghapus item ini dari wishlist?')) {
+                let wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+                wishlist = wishlist.filter(item => item.id !== itemId);
+                localStorage.setItem('wishlist', JSON.stringify(wishlist));
+                
+                // Animation before removing
+                wishlistItem.style.transform = 'scale(0.8)';
+                wishlistItem.style.opacity = '0';
+                
+                setTimeout(() => {
+                    renderWishlist();
+                    updateStats();
+                    updateWishlistCounter();
+                    showToast('Item berhasil dihapus dari wishlist', 'info');
+                }, 300);
+            }
+        }
+
+        // Update statistics
+        function updateStats() {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            const totalItems = wishlist.length;
+            
+            // Calculate total value
+            let totalValue = 0;
+            wishlist.forEach(item => {
+                // Extract numeric value from price string (e.g., "Rp 500.000" -> 500000)
+                const priceValue = parseInt(item.price.replace(/[^\d]/g, '')) || 0;
+                totalValue += priceValue;
+            });
+            
+            // Find oldest item
+            let oldestItem = '-';
+            if (wishlist.length > 0) {
+                const oldest = wishlist.reduce((prev, current) => {
+                    return new Date(prev.dateAdded) < new Date(current.dateAdded) ? prev : current;
+                });
+                oldestItem = oldest.name;
+            }
+            
+            document.getElementById('totalItems').textContent = totalItems;
+            document.getElementById('totalValue').textContent = `Rp${totalValue.toLocaleString('id-ID')}`;
+            document.getElementById('oldestItem').textContent = oldestItem;
+        }
+
+        // Update wishlist counter
+        function updateWishlistCounter() {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
+            const counter = document.getElementById('wishlis==tCount');
+            if (counter) {
+                counter.textContent = wishlist.length;
+                counter.style.display = wishlist.length > 0 ? 'block';
+            }
+        }
+
+        // Check if user is logged in
+        function isLoggedIn() {
+            return localStorage.getItem('isLoggedIn') === 'true';
+        }
+
+        // Show toast notification
+        function showToast(message, type = 'info') {
+            const toastContainer = document.getElementById('toastContainer');
+            const toastId = Date.now();
+            
+            const bgColors = {
+                success: 'bg-green-500',
+                error: 'bg-red-500',
+                warning: 'bg-yellow-500',
+                info: 'bg-blue-500'
+            };
+            
+            const toast = document.createElement('div');
+            toast.id = `toast-${toastId}`;
+            toast.className = `toast ${bgColors[type]} text-white px-6 py-3 rounded-lg shadow-lg flex items-center space-x-3`;
+            toast.innerHTML = `
+                <i class="fas ${type === 'success' ? 'fa-check-circle' : type === 'error' ? 'fa-exclamation-circle' : type === 'warning' ? 'fa-exclamation-triangle' : 'fa-info-circle'}"></i>
+                <span>${message}</span>
+            `;
+            
+            toastContainer.appendChild(toast);
+            
+            setTimeout(() => {
+                toast.style.opacity = '0';
+                toast.style.transform = 'translateX(100%)';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+    </script>
+</body>
+</html>

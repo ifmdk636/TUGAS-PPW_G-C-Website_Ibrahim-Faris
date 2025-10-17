@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link href="/resources/css/sign-in-page/style.css" rel="stylesheet" />
+  <title>Sign-in</title>
+</head>
+<body>
+
+<section class="login-page">
+  <div class="container">
+    <div class="box">
+      <form id="loginForm" novalidate>
+        <label for="username"><b>Username</b></label>
+        <input
+          type="text"
+          id="username"
+          class="username-box"
+          placeholder="Enter Username"
+          name="username"
+          required
+          minlength="3"
+        />
+        <small class="error-message" id="usernameError"></small>
+
+        <label for="password"><b>Password</b></label>
+        <input
+          type="password"
+          id="password"
+          class="password-box"
+          placeholder="Enter Password"
+          name="password"
+          required
+          minlength="5"
+        />
+        <small class="error-message" id="passwordError"></small>
+        
+        <div class="forgot-password">
+          <a href="forgot-password">Forgot password?</a>
+        </div>
+
+        <div class="login">
+          <button type="submit" class="login-click">Login</button>
+        </div>
+      </form>
+      
+      <div class="login-with">
+        <p>or login with</p>
+        <div class="media-sosial">
+          <div class="media-sosial-item">
+            <img src="Assets-2/Gmail_icon_(2020).svg.png" class="social-icon" />
+          </div>
+          <div class="media-sosial-item">
+            <img src="Assets-2/Instagram_icon.png.webp" class="social-icon" />
+          </div>
+          <div class="media-sosial-item">
+            <img src="Assets-2/Apple_logo_grey.svg.png" class="social-icon" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+document.getElementById("loginForm").addEventListener("submit", function(event) {
+  event.preventDefault();
+
+  // Ambil input
+  const usernameInput = document.getElementById("username");
+  const passwordInput = document.getElementById("password");
+  const usernameError = document.getElementById("usernameError");
+  const passwordError = document.getElementById("passwordError");
+
+  // Reset pesan error
+  usernameError.textContent = "";
+  passwordError.textContent = "";
+  usernameInput.classList.remove("input-error");
+  passwordInput.classList.remove("input-error");
+
+  let isValid = true;
+
+  // --- VALIDASI USERNAME ---
+  if (usernameInput.value.trim() === "") {
+    usernameError.textContent = "Username tidak boleh kosong!";
+    usernameInput.classList.add("input-error");
+    isValid = false;
+  } else if (usernameInput.value.trim().length < 3) {
+    usernameError.textContent = "Username minimal 3 karakter!";
+    usernameInput.classList.add("input-error");
+    isValid = false;
+  }
+
+  // --- VALIDASI PASSWORD ---
+  if (passwordInput.value.trim() === "") {
+    passwordError.textContent = "Password tidak boleh kosong!";
+    passwordInput.classList.add("input-error");
+    isValid = false;
+  } else if (passwordInput.value.trim().length < 5) {
+    passwordError.textContent = "Password minimal 5 karakter!";
+    passwordInput.classList.add("input-error");
+    isValid = false;
+  }
+
+  if (!isValid) return; // hentikan kalau form invalid
+
+  // --- CEK LOGIN HARD-CODE ---
+  const username = usernameInput.value.trim();
+  const password = passwordInput.value.trim();
+
+  if (username === "user" && password === "12345") {
+    alert("Login berhasil!");
+    localStorage.setItem("isLoggedIn", "true");
+    localStorage.setItem("username", username);
+    window.location.href = "/home-user";
+  } else {
+    alert("Username atau password salah!");
+  }
+});
+
+// Cek login di halaman lain
+window.onload = function () {
+  const currentPath = window.location.pathname;
+  if (currentPath !== "/login" && localStorage.getItem("isLoggedIn") !== "true") {
+    alert("Silakan login terlebih dahulu.");
+    window.location.href = "/login";
+  }
+};
+</script>
+
+<style>
+/* CSS validasi sederhana */
+.error-message {
+  color: red;
+  font-size: 12px;
+  margin-top: 4px;
+  display: block;
+}
+
+.input-error {
+  border: 1px solid red;
+  background-color: #ffeaea;
+}
+</style>
+
+</body>
+</html>
