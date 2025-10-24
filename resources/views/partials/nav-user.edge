@@ -121,6 +121,42 @@
         font-size: 13px;
       }
     }
+    
+    /* ===== Shopping Icon Styles ===== */
+    .shopping-icon {
+      position: relative;
+      cursor: pointer;
+    }
+    
+    .shopping-icon a {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      color: inherit;
+    }
+    
+    .shopping-icon .material-symbols-outlined {
+      font-size: 24px;
+    }
+    
+    .cart-counter {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background-color: #e74c3c;
+      color: white;
+      font-size: 12px;
+      font-weight: bold;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+      border: 2px solid white;
+    }
   </style>
 
 
@@ -150,11 +186,16 @@
             name="gsearch" 
             autocomplete="off"
           > 
-        <div class="shopping-icon">
-          <span class="material-symbols-outlined">
-              shopping_cart
-          </span>
-        </div>
+          
+          <!-- Shopping Icon dengan link ke wishlist -->
+          <div class="shopping-icon">
+            <a href="/wishlist">
+              <span class="material-symbols-outlined">
+                  shopping_cart
+              </span>
+              <span class="cart-counter" id="cart-counter">0</span>
+            </a>
+          </div>
           
 
           <!-- Search Results -->
@@ -254,6 +295,35 @@ document.addEventListener('DOMContentLoaded', () => {
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.search')) {
       resultDiv.style.display = 'none';
+    }
+  });
+  
+  // Update cart counter
+  function updateCartCounter() {
+    const cart = JSON.parse(localStorage.getItem('cart')) || [];
+    const counter = document.getElementById('cart-counter');
+    
+    if (counter) {
+      // Hitung total quantity semua produk di cart
+      const totalQuantity = cart.reduce((total, item) => total + (item.quantity || 1), 0);
+      counter.textContent = totalQuantity;
+      
+      // Tampilkan atau sembunyikan counter berdasarkan jumlah item
+      if (totalQuantity > 0) {
+        counter.style.display = 'flex';
+      } else {
+        counter.style.display = 'none';
+      }
+    }
+  }
+  
+  // Inisialisasi counter saat halaman dimuat
+  updateCartCounter();
+  
+  // Update counter saat storage berubah (untuk handle tab yang aktif)
+  window.addEventListener('storage', function(event) {
+    if (event.key === 'cart') {
+      updateCartCounter();
     }
   });
 });

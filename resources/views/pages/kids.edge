@@ -1,0 +1,999 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Produk Anak - G&C</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #4e73df;
+            --secondary-color: #f8f9fc;
+            --text-color: #5a5c69;
+            --light-color: #ffffff;
+            --dark-color: #333333;
+            --success-color: #1cc88a;
+            --danger-color: #e74a3b;
+        }
+        
+        body {
+            font-family: 'Nunito', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--secondary-color);
+            color: var(--text-color);
+        }
+        
+        .navbar {
+            background-color: var(--primary-color);
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+        }
+        
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.3rem;
+        }
+        
+        .category {
+            margin-bottom: 40px;
+        }
+        
+        .category-title {
+            color: var(--primary-color);
+            margin-bottom: 20px;
+            font-weight: 700;
+            position: relative;
+            padding-bottom: 10px;
+        }
+        
+        .category-title:after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background-color: var(--primary-color);
+        }
+        
+        .category-products {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .category-product {
+            background-color: white;
+            border-radius: 0.35rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            overflow: hidden;
+            transition: transform 0.3s;
+            position: relative;
+        }
+        
+        .category-product:hover {
+            transform: translateY(-5px);
+        }
+        
+        .category-product-image {
+            height: 200px;
+            overflow: hidden;
+        }
+        
+        .category-product-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s;
+        }
+        
+        .category-product:hover .category-product-image img {
+            transform: scale(1.05);
+        }
+        
+        .category-product-info {
+            padding: 15px;
+        }
+        
+        .category-brand {
+            font-size: 0.8rem;
+            color: #858796;
+            margin-bottom: 5px;
+        }
+        
+        .category-product-name {
+            font-weight: 600;
+            margin-bottom: 10px;
+            min-height: 40px;
+        }
+        
+        .category-price {
+            font-weight: 700;
+            color: var(--primary-color);
+            font-size: 1.1rem;
+        }
+        
+        .wishlist-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background-color: white;
+            color: var(--danger-color);
+            border: none;
+            border-radius: 50%;
+            width: 36px;
+            height: 36px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .wishlist-btn:hover {
+            background-color: var(--danger-color);
+            color: white;
+            transform: scale(1.1);
+        }
+        
+        .wishlist-btn i {
+            font-size: 1rem;
+        }
+        
+        .wishlist-counter {
+            background-color: var(--danger-color);
+            color: white;
+            border-radius: 50%;
+            padding: 2px 6px;
+            font-size: 0.75rem;
+            position: absolute;
+            top: -8px;
+            right: -8px;
+        }
+        
+        .wishlist-icon {
+            position: relative;
+        }
+        
+        .toast-container {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 1050;
+        }
+        
+        .custom-toast {
+            background-color: var(--success-color);
+            color: white;
+            padding: 15px 20px;
+            border-radius: 0.35rem;
+            box-shadow: 0 0.15rem 1.75rem 0 rgba(58, 59, 69, 0.15);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+        }
+        
+        .custom-toast i {
+            margin-right: 10px;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="#">G&C Kids</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav me-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="index.html">Beranda</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="wishlist.html">Wishlist</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#">Kategori</a>
+                    </li>
+                </ul>
+                <div class="d-flex">
+                    <a href="wishlist.html" class="btn btn-outline-light wishlist-icon">
+                        <i class="fas fa-heart"></i> Wishlist
+                        <span class="wishlist-counter" id="wishlist-counter">0</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="container mt-4">
+        <div class="categories">
+            <!-- Kategori Kacamata -->
+            <div class="category">
+                <h2 class="category-title">Kacamata</h2>
+                <div class="category-products">
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://cdn.ruparupa.io/fit-in/400x400/filters:format(webp)/filters:quality(90)/ruparupa-com/image/upload/Products/10469436_1.jpg" alt="Kacamata Aviator">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Kacamata Aviator Anak</div>
+                            <div class="category-price">Rp500.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'glasses-aviator',
+                            name: 'Kacamata Aviator Anak',
+                            price: 'Rp500.000',
+                            category: 'Kacamata',
+                            image: 'https://cdn.ruparupa.io/fit-in/400x400/filters:format(webp)/filters:quality(90)/ruparupa-com/image/upload/Products/10469436_1.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://contents.mediadecathlon.com/p2480950/k$dd5b47f6b4e5e95e32d597bc79a71f73/kacamata-hiking-anak-usia-10-mh-t140-kategori-3-decathlon-8558059.jpg?f=1920x0&format=auto" alt="Kacamata Sport">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">OAKLEY</div>
+                            <div class="category-product-name">Kacamata Sport Anak</div>
+                            <div class="category-price">Rp800.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'glasses-sport',
+                            name: 'Kacamata Sport Anak',
+                            price: 'Rp800.000',
+                            category: 'Kacamata',
+                            image: 'https://contents.mediadecathlon.com/p2480950/k$dd5b47f6b4e5e95e32d597bc79a71f73/kacamata-hiking-anak-usia-10-mh-t140-kategori-3-decathlon-8558059.jpg?f=1920x0&format=auto'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://zonakacamata.com/cdn/shop/products/1_13.png?v=1742476996&width=1946" alt="Kacamata Fashion">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Kacamata Fashion Anak</div>
+                            <div class="category-price">Rp400.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'glasses-fashion',
+                            name: 'Kacamata Fashion Anak',
+                            price: 'Rp400.000',
+                            category: 'Kacamata',
+                            image: 'https://zonakacamata.com/cdn/shop/products/1_13.png?v=1742476996&width=1946'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://contents.mediadecathlon.com/p2479216/k$f44ef7b430a5d7ef50486d3c2294ae58/kacamata-hiking-dewasa-kategori-3-mh140-decathlon-8559262.jpg?f=1920x0&format=auto" alt="Kacamata Vintage">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Kacamata Vintage Anak</div>
+                            <div class="category-price">Rp950.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'glasses-vintage',
+                            name: 'Kacamata Vintage Anak',
+                            price: 'Rp950.000',
+                            category: 'Kacamata',
+                            image: 'https://contents.mediadecathlon.com/p2479216/k$f44ef7b430a5d7ef50486d3c2294ae58/kacamata-hiking-dewasa-kategori-3-mh140-decathlon-8559262.jpg?f=1920x0&format=auto'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://dynamic.zacdn.com/IBKG_aUXFmt8Pj9G5ELdXgmC8yE=/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/hamlin-7293-9139424-3.jpg" alt="Kacamata Baca">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Kacamata Baca Anak</div>
+                            <div class="category-price">Rp 850.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'glasses-reading',
+                            name: 'Kacamata Baca Anak',
+                            price: 'Rp 850.000',
+                            category: 'Kacamata',
+                            image: 'https://dynamic.zacdn.com/IBKG_aUXFmt8Pj9G5ELdXgmC8yE=/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/hamlin-7293-9139424-3.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXPnMNB2a2AYd9QoIK83ZM4cAwBKUmd4kfTA&s" alt="Kacamata Anti Radiasi">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Kacamata Anti Radiasi Anak</div>
+                            <div class="category-price">Rp 1.350.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'glasses-anti-radiation',
+                            name: 'Kacamata Anti Radiasi Anak',
+                            price: 'Rp 1.350.000',
+                            category: 'Kacamata',
+                            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXPnMNB2a2AYd9QoIK83ZM4cAwBKUmd4kfTA&s'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/98/MTA-181943243/brd-44261_polaroid-kacamata-f-pk-plkcn-0003f-pjp-49_full06-cc78b872.jpg" alt="Kacamata Polaroid">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Kacamata Polaroid Anak</div>
+                            <div class="category-price">Rp 1.250.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'glasses-polaroid',
+                            name: 'Kacamata Polaroid Anak',
+                            price: 'Rp 1.250.000',
+                            category: 'Kacamata',
+                            image: 'https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/98/MTA-181943243/brd-44261_polaroid-kacamata-f-pk-plkcn-0003f-pjp-49_full06-cc78b872.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kategori Tas -->
+            <div class="category">
+                <h2 class="category-title">Tas</h2>
+                <div class="category-products">
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://s.alicdn.com/@sc04/kf/H81a1e1b02f2b4fdcae25caf343845eb9H.jpg" alt="Tas Briefcase">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Tas Briefcase Anak</div>
+                            <div class="category-price">Rp 300.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'bag-briefcase',
+                            name: 'Tas Briefcase Anak',
+                            price: 'Rp 300.000',
+                            category: 'Tas',
+                            image: 'https://s.alicdn.com/@sc04/kf/H81a1e1b02f2b4fdcae25caf343845eb9H.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/105/MTA-178871271/seuri_seuri_tas_laptop_selempang_tali_panjang-_laptop_bag_tas_anak_sekolah_premium_navy_series_full53_paspt2j5.jpg" alt="Tas Laptop">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Tas Laptop Anak</div>
+                            <div class="category-price">Rp 1.750.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'bag-laptop',
+                            name: 'Tas Laptop Anak',
+                            price: 'Rp 1.750.000',
+                            category: 'Tas',
+                            image: 'https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/105/MTA-178871271/seuri_seuri_tas_laptop_selempang_tali_panjang-_laptop_bag_tas_anak_sekolah_premium_navy_series_full53_paspt2j5.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/105/MTA-172279383/brd-44261_twenty-bag-tas-selempang-anak-wanita-dan-pria-ter-kekinian-motif-carakter-mini-beruang-miss-you-fashion-korean-style-murah-bahan-canvas-tebal_full07-2fa12a44.jpg" alt="Tas Selempang Kulit">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Tas Selempang Anak</div>
+                            <div class="category-price">Rp 950.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'bag-shoulder',
+                            name: 'Tas Selempang Anak',
+                            price: 'Rp 950.000',
+                            category: 'Tas',
+                            image: 'https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full/catalog-image/105/MTA-172279383/brd-44261_twenty-bag-tas-selempang-anak-wanita-dan-pria-ter-kekinian-motif-carakter-mini-beruang-miss-you-fashion-korean-style-murah-bahan-canvas-tebal_full07-2fa12a44.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://cdn.ruparupa.io/fit-in/400x400/filters:format(webp)/filters:quality(90)/ruparupa-com/image/upload/Products/10566828_14.jpg" alt="Tas Selempang Casual">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Tas Selempang Casual Anak</div>
+                            <div class="category-price">Rp 550.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'bag-casual',
+                            name: 'Tas Selempang Casual Anak',
+                            price: 'Rp 550.000',
+                            category: 'Tas',
+                            image: 'https://cdn.ruparupa.io/fit-in/400x400/filters:format(webp)/filters:quality(90)/ruparupa-com/image/upload/Products/10566828_14.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://img.lazcdn.com/g/p/1673ddfa91decd549ef6e361a66a0913.jpg_720x720q80.jpgp" alt="Tas Ransel">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Tas Ransel Outdoor Anak</div>
+                            <div class="category-price">Rp 1.200.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'bag-backpack',
+                            name: 'Tas Ransel Outdoor Anak',
+                            price: 'Rp 1.200.000',
+                            category: 'Tas',
+                            image: 'https://img.lazcdn.com/g/p/1673ddfa91decd549ef6e361a66a0913.jpg_720x720q80.jpgp'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://dynamic.zacdn.com/X9_XmGKJbWaPpUy1s57k0Yq1-S8=/0x440/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/smiggle-7912-7751984-1.jpg" alt="Tas Travel">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Tas Travel Kabin Anak</div>
+                            <div class="category-price">Rp 1.500.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'bag-travel',
+                            name: 'Tas Travel Kabin Anak',
+                            price: 'Rp 1.500.000',
+                            category: 'Tas',
+                            image: 'https://dynamic.zacdn.com/X9_XmGKJbWaPpUy1s57k0Yq1-S8=/0x440/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/smiggle-7912-7751984-1.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://thumbor.sirclocdn.com/unsafe/658x658/filters:format(webp):quality(80)/https://backoffice.urbanicon.co.id/media/catalog/product/cache/2d3881d822608e84b7bafd1def8736a5/6/1/618-4_front.jpg" alt="Tas Tote">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Tas Tote Premium Anak</div>
+                            <div class="category-price">Rp 1.350.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'bag-tote',
+                            name: 'Tas Tote Premium Anak',
+                            price: 'Rp 1.350.000',
+                            category: 'Tas',
+                            image: 'https://thumbor.sirclocdn.com/unsafe/658x658/filters:format(webp):quality(80)/https://backoffice.urbanicon.co.id/media/catalog/product/cache/2d3881d822608e84b7bafd1def8736a5/6/1/618-4_front.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kategori Jam Tangan -->
+            <div class="category">
+                <h2 class="category-title">Jam Tangan</h2>
+                <div class="category-products">
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//99/MTA-3607649/imoo_imoo-watch-phone-z5-smartwatch---garansi-resmi_full04.jpg" alt="Jam Tangan Pria">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Jam Tangan Pintar Anak</div>
+                            <div class="category-price">Rp 1.000.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'watch-smart',
+                            name: 'Jam Tangan Pintar Anak',
+                            price: 'Rp 1.000.000',
+                            category: 'Jam Tangan',
+                            image: 'https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//99/MTA-3607649/imoo_imoo-watch-phone-z5-smartwatch---garansi-resmi_full04.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrSWB2slEj8vGj3jwWk3fIPhTtPk53sW3cZw&s" alt="Jam Tangan Wanita">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Jam Tangan Elegant Anak</div>
+                            <div class="category-price">Rp 1.500.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'watch-elegant',
+                            name: 'Jam Tangan Elegant Anak',
+                            price: 'Rp 1.500.000',
+                            category: 'Jam Tangan',
+                            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTrSWB2slEj8vGj3jwWk3fIPhTtPk53sW3cZw&s'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://timekingdom.co.id/cdn/shop/products/ccf7dbd45e2775130c24ecc60728b57b@2x.jpg?v=1735958490" alt="Jam Tangan Sport">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Jam Tangan G-Sport Anak</div>
+                            <div class="category-price">Rp 2.200.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'watch-sport',
+                            name: 'Jam Tangan G-Sport Anak',
+                            price: 'Rp 2.200.000',
+                            category: 'Jam Tangan',
+                            image: 'https://timekingdom.co.id/cdn/shop/products/ccf7dbd45e2775130c24ecc60728b57b@2x.jpg?v=1735958490'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://images.tokopedia.net/img/cache/700/VqbcmM/2022/7/19/27992214-5efa-4545-931f-48a2f2480faa.jpg" alt="Jam Tangan Smartwatch">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Jam Tangan Pintar Anak V2</div>
+                            <div class="category-price">Rp 2.500.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'watch-smart-v2',
+                            name: 'Jam Tangan Pintar Anak V2',
+                            price: 'Rp 2.500.000',
+                            category: 'Jam Tangan',
+                            image: 'https://images.tokopedia.net/img/cache/700/VqbcmM/2022/7/19/27992214-5efa-4545-931f-48a2f2480faa.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://image.made-in-china.com/202f0j00sbcWyZgnyjYV/Smart-Kids-Watch-Children-GPS-Bracelet-Sos-Button-Tracker-K08-Smart-Watch-for-Kids.webp" alt="Jam Tangan Analog">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Jam Tangan Pintar Anak V3</div>
+                            <div class="category-price">Rp 5.500.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'watch-smart-v3',
+                            name: 'Jam Tangan Pintar Anak V3',
+                            price: 'Rp 5.500.000',
+                            category: 'Jam Tangan',
+                            image: 'https://image.made-in-china.com/202f0j00sbcWyZgnyjYV/Smart-Kids-Watch-Children-GPS-Bracelet-Sos-Button-Tracker-K08-Smart-Watch-for-Kids.webp'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//92/MTA-2925137/casio_casio-lq-139l-4b2-original-analog-jam-tangan-anak-wanita_full02.jpg" alt="Jam Tangan Digital">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Jam Tangan Kulit Anak</div>
+                            <div class="category-price">Rp 4.200.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'watch-leather',
+                            name: 'Jam Tangan Kulit Anak',
+                            price: 'Rp 4.200.000',
+                            category: 'Jam Tangan',
+                            image: 'https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//92/MTA-2925137/casio_casio-lq-139l-4b2-original-analog-jam-tangan-anak-wanita_full02.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80" alt="Jam Tangan Luxury">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Jam Tangan Anak Analog </div>
+                            <div class="category-price">Rp 1.000.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'watch-analog',
+                            name: 'Jam Tangan Anak Analog',
+                            price: 'Rp 1.000.000',
+                            category: 'Jam Tangan',
+                            image: 'https://images.unsplash.com/photo-1522312346375-d1a52e2b99b3?ixlib=rb-4.0.3&auto=format&fit=crop&w=300&q=80'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kategori Baju -->
+            <div class="category">
+                <h2 class="category-title">Baju</h2>
+                <div class="category-products">
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://dynamic.zacdn.com/wdXAdnQiKo_Jp7_UipqpqkbLgCw=/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/wakakids-4320-7108024-1.jpg" alt="Kemeja Formal">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Kemeja Formal Slim Fit Anak</div>
+                            <div class="category-price">Rp 450.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'clothes-formal',
+                            name: 'Kemeja Formal Slim Fit Anak',
+                            price: 'Rp 450.000',
+                            category: 'Baju',
+                            image: 'https://dynamic.zacdn.com/wdXAdnQiKo_Jp7_UipqpqkbLgCw=/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/wakakids-4320-7108024-1.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="/Assets-2/kaos-polos-anak.png" alt="Kaos Polos">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Kaos Premium Cotton Anak</div>
+                            <div class="category-price">Rp 199.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'clothes-tshirt',
+                            name: 'Kaos Premium Cotton Anak',
+                            price: 'Rp 199.000',
+                            category: 'Baju',
+                            image: '/Assets-2/kaos-polos-anak.png'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://dynamic.zacdn.com/0JI8WnYqwpdyeeEtIXTSMQsNmf8=/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/2nd-red-kids-9529-5792664-1.jpg" alt="Polo Shirt">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Polo Shirt Classic Anak</div>
+                            <div class="category-price">Rp 850.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'clothes-polo',
+                            name: 'Polo Shirt Classic Anak',
+                            price: 'Rp 850.000',
+                            category: 'Baju',
+                            image: 'https://dynamic.zacdn.com/0JI8WnYqwpdyeeEtIXTSMQsNmf8=/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/2nd-red-kids-9529-5792664-1.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://babyhoki.store/cdn/shop/products/370198_Gray.jpg?v=1617698801" alt="Hoodie">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Hoodie Sport Anak</div>
+                            <div class="category-price">Rp 650.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'clothes-hoodie',
+                            name: 'Hoodie Sport Anak',
+                            price: 'Rp 650.000',
+                            category: 'Baju',
+                            image: 'https://babyhoki.store/cdn/shop/products/370198_Gray.jpg?v=1617698801'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://dynamic.zacdn.com/T-jpWz6AV7x8TVfrpqk0ABARFpo=/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/torio-0428-6224282-1.jpg" alt="Batik">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Batik Modern Anak</div>
+                            <div class="category-price">Rp 750.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'clothes-batik',
+                            name: 'Batik Modern Anak',
+                            price: 'Rp 750.000',
+                            category: 'Baju',
+                            image: 'https://dynamic.zacdn.com/T-jpWz6AV7x8TVfrpqk0ABARFpo=/filters:quality(70):format(webp)/https://static-id.zacdn.com/p/torio-0428-6224282-1.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9_OAu2UeNZddYuxGC0PbZnib4cwSK9l89ww&s" alt="Flanel Shirt">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Flanel Shirt Anak</div>
+                            <div class="category-price">Rp 550.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'clothes-flanel',
+                            name: 'Flanel Shirt Anak',
+                            price: 'Rp 550.000',
+                            category: 'Baju',
+                            image: 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS9_OAu2UeNZddYuxGC0PbZnib4cwSK9l89ww&s'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//catalog-image/102/MTA-139326860/brd-60517_sweater-anak-bayi-ww07-warna-navy-dan-grey-yang-cocok-untuk-si-kecil-usia-2-7-tahun_full01-9c5c1cdc.jpg" alt="Sweater">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Sweater Wool Anak</div>
+                            <div class="category-price">Rp 750.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'clothes-sweater',
+                            name: 'Sweater Wool Anak',
+                            price: 'Rp 750.000',
+                            category: 'Baju',
+                            image: 'https://www.static-src.com/wcsstore/Indraprastha/images/catalog/full//catalog-image/102/MTA-139326860/brd-60517_sweater-anak-bayi-ww07-warna-navy-dan-grey-yang-cocok-untuk-si-kecil-usia-2-7-tahun_full01-9c5c1cdc.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Kategori Celana -->
+            <div class="category">
+                <h2 class="category-title">Celana</h2>
+                <div class="category-products">
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://www.russ.co.id/cdn/shop/files/ginee_20230418181545139_4787190287_800x.jpg?v=1739795745" alt="Celana Jeans">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Celana Jeans Slim Anak</div>
+                            <div class="category-price">Rp 650.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'pants-jeans',
+                            name: 'Celana Jeans Slim Anak',
+                            price: 'Rp 650.000',
+                            category: 'Celana',
+                            image: 'https://www.russ.co.id/cdn/shop/files/ginee_20230418181545139_4787190287_800x.jpg?v=1739795745'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://www.russ.co.id/cdn/shop/products/ginee_20230317011011566_0695077389_800x.jpg?v=1739795820" alt="Celana Chino">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Celana Chino Stretch Anak</div>
+                            <div class="category-price">Rp 450.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'pants-chino',
+                            name: 'Celana Chino Stretch Anak',
+                            price: 'Rp 450.000',
+                            category: 'Celana',
+                            image: 'https://www.russ.co.id/cdn/shop/products/ginee_20230317011011566_0695077389_800x.jpg?v=1739795820'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://img.lazcdn.com/g/p/8a0b0d708ea0ad4c240f226a3b1e20fd.jpg_720x720q80.jpg" alt="Celana Formal">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Celana Formal Anak</div>
+                            <div class="category-price">Rp 550.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'pants-formal',
+                            name: 'Celana Formal Anak',
+                            price: 'Rp 550.000',
+                            category: 'Celana',
+                            image: 'https://img.lazcdn.com/g/p/8a0b0d708ea0ad4c240f226a3b1e20fd.jpg_720x720q80.jpg'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/460268/item/goods_56_460268_3x4.jpg?width=494" alt="Celana Cargo">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Celana Cargo Anak</div>
+                            <div class="category-price">Rp 450.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'pants-cargo',
+                            name: 'Celana Cargo Anak',
+                            price: 'Rp 450.000',
+                            category: 'Celana',
+                            image: 'https://image.uniqlo.com/UQ/ST3/AsianCommon/imagesgoods/460268/item/goods_56_460268_3x4.jpg?width=494'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://static.desty.app/desty-store/2023-07-27/169042907607176780a481a324fe9b8b5deab4b5a10d8.jpg?x-oss-process=image/resize,w_500/format,webp" alt="Celana Jogger">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Celana Jogger Anak</div>
+                            <div class="category-price">Rp 350.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'pants-jogger',
+                            name: 'Celana Jogger Anak',
+                            price: 'Rp 350.000',
+                            category: 'Celana',
+                            image: 'https://static.desty.app/desty-store/2023-07-27/169042907607176780a481a324fe9b8b5deab4b5a10d8.jpg?x-oss-process=image/resize,w_500/format,webp'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://www.russ.co.id/cdn/shop/files/ginee_20241218120323867_9907149603_800x.jpg?v=1739794151" alt="Celana Pendek">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Celana Pendek Anak</div>
+                            <div class="category-price">Rp 250.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'pants-shorts',
+                            name: 'Celana Pendek Anak',
+                            price: 'Rp 250.000',
+                            category: 'Celana',
+                            image: 'https://www.russ.co.id/cdn/shop/files/ginee_20241218120323867_9907149603_800x.jpg?v=1739794151'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                    
+                    <div class="category-product">
+                        <div class="category-product-image">
+                            <img src="https://kingofdribble.co.id/cdn/shop/files/904779.jpg?v=1718258038" alt="Celana Training">
+                        </div>
+                        <div class="category-product-info">
+                            <div class="category-brand">G&C</div>
+                            <div class="category-product-name">Celana Training Anak</div>
+                            <div class="category-price">Rp 400.000</div>
+                        </div>
+                        <button class="wishlist-btn" onclick="addToWishlist({
+                            id: 'pants-training',
+                            name: 'Celana Training Anak',
+                            price: 'Rp 400.000',
+                            category: 'Celana',
+                            image: 'https://kingofdribble.co.id/cdn/shop/files/904779.jpg?v=1718258038'
+                        })">
+                            <i class="fas fa-heart"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div class="toast-container" id="toast-container"></div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Initialize wishlist from localStorage
+            let wishlist = JSON.parse(localStorage.getItem('kidsWishlist')) || [];
+            
+            // Update wishlist counter
+            updateWishlistCounter();
+            
+            // Function to update wishlist counter
+            function updateWishlistCounter() {
+                const counter = document.getElementById('wishlist-counter');
+                counter.textContent = wishlist.length;
+            }
+            
+            // Function to show toast notification
+            function showToast(message) {
+                const toastContainer = document.getElementById('toast-container');
+                const toast = document.createElement('div');
+                toast.className = 'custom-toast';
+                toast.innerHTML = `<i class="fas fa-check-circle"></i> ${message}`;
+                
+                toastContainer.appendChild(toast);
+                
+                // Auto remove after 3 seconds
+                setTimeout(() => {
+                    toast.style.opacity = '0';
+                    toast.style.transition = 'opacity 0.5s';
+                    setTimeout(() => {
+                        toastContainer.removeChild(toast);
+                    }, 500);
+                }, 3000);
+            }
+            
+            // Function to add item to wishlist
+            window.addToWishlist = function(product) {
+                // Check if product already in wishlist
+                const exists = wishlist.some(item => item.id === product.id);
+                
+                if (!exists) {
+                    wishlist.push(product);
+                    localStorage.setItem('kidsWishlist', JSON.stringify(wishlist));
+                    updateWishlistCounter();
+                    showToast(`${product.name} telah ditambahkan ke wishlist`);
+                } else {
+                    showToast(`${product.name} sudah ada di wishlist`);
+                }
+            }
+        });
+    </script>
+</body>
+</html>

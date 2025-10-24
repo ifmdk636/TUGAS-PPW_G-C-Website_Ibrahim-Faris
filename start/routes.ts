@@ -14,3 +14,5 @@ router.on('/men').render('pages/men', { title: 'Men' })
 router.on('/women').render('pages/women', { title: 'Women'})
 router.on('/wishlist').render('pages/wishlist', { title: 'Wishlist'})
 router.on('/home-user').render('pages/home-user', { title: 'User'})
+router.on('/kid').render('pages/kids', { title: 'Kids'})
+

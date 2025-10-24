@@ -3,6 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+    <link rel="stylesheet" href="/resources/css/style-kid/style.css">
   <title> {{ title || "products" }} </title>
   @if ($slots.meta)
     {{{ await $slots.meta() }}}
@@ -10,7 +11,7 @@
   @vite(['resources/js/app.js'])
 </head>
 <body>
-    @include('partials/nav-user')
+    @include('partials/nav')
 
     {{{ await $slots.main() }}}
 

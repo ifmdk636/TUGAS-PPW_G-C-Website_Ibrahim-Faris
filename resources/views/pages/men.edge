@@ -8,6 +8,16 @@
     <div class="nav-wrapper">
     <div class="header">
         <h1>MAN COLLECTION</h1>
+        <div class="header-icons">
+            <a href="/wishlist" class="wishlist-icon-link">
+                <i class="fas fa-heart"></i>
+                <span class="wishlist-counter">0</span>
+            </a>
+            <a href="/cart" class="cart-icon-link">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-counter">0</span>
+            </a>
+        </div>
     </div>
 </div>
 
@@ -507,7 +517,7 @@
         localStorage.setItem('wishlist', JSON.stringify(wishlist));
         
         // Update tampilan tombol
-        event.target.textContent = '✓ Added';
+        event.target.innerHTML = '<i class="fas fa-heart"></i> Added';
         event.target.classList.add('added-to-wishlist');
         event.target.disabled = true;
         
@@ -515,6 +525,46 @@
         
         // Update counter wishlist di header jika ada
         updateWishlistCounter();
+    }
+
+    // Fungsi untuk menangani klik tombol ADD TO CART
+    function handleAddToCartClick(event) {
+        event.preventDefault();
+        
+        const productItem = event.target.closest('.category-product');
+        const productName = productItem.querySelector('.category-product-name').textContent;
+        const productPrice = productItem.querySelector('.category-price').textContent;
+        const productBrand = productItem.querySelector('.category-brand').textContent;
+        const productImage = productItem.querySelector('.category-product-image img').src;
+        
+        // Cek apakah produk sudah ada di cart
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const existingProductIndex = cart.findIndex(item => item.name === productName);
+        
+        if (existingProductIndex !== -1) {
+            // Jika sudah ada, tambahkan quantity
+            cart[existingProductIndex].quantity += 1;
+            showNotification(`Quantity ${productName} ditambahkan!`, 'success');
+        } else {
+            // Jika belum ada, tambahkan produk baru
+            const newProduct = {
+                id: Date.now(),
+                name: productName,
+                price: productPrice,
+                brand: productBrand,
+                image: productImage,
+                quantity: 1,
+                dateAdded: new Date().toISOString()
+            };
+            
+            cart.push(newProduct);
+            showNotification(`${productName} ditambahkan ke keranjang!`, 'success');
+        }
+        
+        localStorage.setItem('cart', JSON.stringify(cart));
+        
+        // Update counter cart di header
+        updateCartCounter();
     }
 
     // Fungsi untuk update counter wishlist
@@ -528,6 +578,23 @@
                 wishlistCounter.style.display = 'flex';
             } else {
                 wishlistCounter.style.display = 'none';
+            }
+        }
+    }
+
+    // Fungsi untuk update counter cart
+    function updateCartCounter() {
+        const cart = JSON.parse(localStorage.getItem('cart')) || [];
+        const cartCounter = document.querySelector('.cart-counter');
+        
+        if (cartCounter) {
+            // Hitung total quantity semua produk di cart
+            const totalQuantity = cart.reduce((total, item) => total + item.quantity, 0);
+            cartCounter.textContent = totalQuantity;
+            if (totalQuantity > 0) {
+                cartCounter.style.display = 'flex';
+            } else {
+                cartCounter.style.display = 'none';
             }
         }
     }
@@ -551,7 +618,7 @@
         }, 3000);
     }
 
-    // Tambahkan tombol "Buy Now" dan "Add to Wishlist" ke setiap produk
+    // Tambahkan tombol "Buy Now", "Add to Wishlist", dan "Add to Cart" ke setiap produk
     function addButtonsToProducts() {
         const products = document.querySelectorAll('.category-product');
         
@@ -573,6 +640,11 @@
             wishlistButton.innerHTML = '<i class="far fa-heart"></i> Add to Wishlist';
             wishlistButton.addEventListener('click', handleAddToWishlistClick);
             
+            const cartButton = document.createElement('button');
+            cartButton.className = 'cart-button';
+            cartButton.innerHTML = '<i class="fas fa-shopping-cart"></i> Add to Cart';
+            cartButton.addEventListener('click', handleAddToCartClick);
+            
             // Cek apakah produk sudah ada di wishlist
             const productName = product.querySelector('.category-product-name').textContent;
             const wishlist = JSON.parse(localStorage.getItem('wishlist')) || [];
@@ -586,51 +658,191 @@
             
             actionsContainer.appendChild(buyNowButton);
             actionsContainer.appendChild(wishlistButton);
+            actionsContainer.appendChild(cartButton);
             productInfo.appendChild(actionsContainer);
         });
     }
 
-    // Tambahkan ikon wishlist di header
-    function addWishlistIconToHeader() {
-        const header = document.querySelector('.header');
-        if (header && !header.querySelector('.wishlist-icon-container')) {
-            const wishlistContainer = document.createElement('div');
-            wishlistContainer.className = 'wishlist-icon-container';
-            wishlistContainer.innerHTML = `
-                <a href="/wishlist" class="wishlist-icon-link">
-                    <i class="fas fa-heart"></i>
-                    <span class="wishlist-counter">0</span>
-                </a>
-            `;
-            header.appendChild(wishlistContainer);
-            updateWishlistCounter();
-        }
-    }
-
     // Inisialisasi
     addButtonsToProducts();
-    addWishlistIconToHeader();
     updateWishlistCounter();
+    updateCartCounter();
 });
 
 // Tambahkan CSS untuk tombol dan notifikasi
 const style = document.createElement('style');
 style.textContent = `
+    .header {
+        position: relative;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+        background-color: #f8f9fc;
+        border-radius: 10px;
+        margin-bottom: 30px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    }
+    
+    .header h1 {
+        margin: 0;
+        color: #4f46e5;
+        font-weight: 700;
+        font-size: 2.5rem;
+    }
+    
+    .header-icons {
+        position: absolute;
+        right: 20px;
+        top: 50%;
+        transform: translateY(-50%);
+        display: flex;
+        gap: 20px;
+    }
+    
+    .wishlist-icon-link, .cart-icon-link {
+        position: relative;
+        color: #4f46e5;
+        font-size: 24px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+        background-color: white;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 8px rgba(79, 70, 229, 0.2);
+    }
+    
+    .wishlist-icon-link:hover, .cart-icon-link:hover {
+        color: white;
+        background-color: #4f46e5;
+        transform: scale(1.05);
+    }
+    
+    .wishlist-counter, .cart-counter {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: #ef4444;
+        color: white;
+        font-size: 12px;
+        font-weight: bold;
+        width: 22px;
+        height: 22px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        border: 2px solid white;
+    }
+    
+    .category {
+        margin-bottom: 40px;
+    }
+    
+    .category-title {
+        color: #4f46e5;
+        margin-bottom: 20px;
+        font-weight: 700;
+        position: relative;
+        padding-bottom: 10px;
+        font-size: 1.8rem;
+    }
+    
+    .category-title:after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        width: 60px;
+        height: 3px;
+        background-color: #4f46e5;
+    }
+    
+    .category-products {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+        gap: 20px;
+    }
+    
+    .category-product {
+        background-color: white;
+        border-radius: 10px;
+        box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        position: relative;
+    }
+    
+    .category-product:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 15px rgba(0, 0, 0, 0.1);
+    }
+    
+    .category-product-image {
+        height: 200px;
+        overflow: hidden;
+    }
+    
+    .category-product-image img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: transform 0.3s ease;
+    }
+    
+    .category-product:hover .category-product-image img {
+        transform: scale(1.05);
+    }
+    
+    .category-product-info {
+        padding: 15px;
+    }
+    
+    .category-brand {
+        font-size: 0.8rem;
+        color: #858796;
+        margin-bottom: 5px;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+    }
+    
+    .category-product-name {
+        font-weight: 600;
+        margin-bottom: 10px;
+        min-height: 40px;
+        color: #333;
+    }
+    
+    .category-price {
+        font-weight: 700;
+        color: #4f46e5;
+        font-size: 1.1rem;
+    }
+    
     .product-actions {
         display: flex;
-        gap: 10px;
+        flex-direction: column;
+        gap: 8px;
         margin-top: 15px;
     }
     
-    .buy-now-button, .wishlist-button {
-        flex: 1;
-        padding: 10px 10px;
+    .buy-now-button, .wishlist-button, .cart-button {
+        padding: 10px;
         border: none;
-        border-radius: 5px;
+        border-radius: 6px;
         font-weight: 600;
         cursor: pointer;
         transition: all 0.3s ease;
         font-size: 14px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
     }
     
     .buy-now-button {
@@ -658,7 +870,17 @@ style.textContent = `
         border-color: #fecaca;
     }
     
-    .wishlist-button:disabled {
+    .cart-button {
+        background-color: #f3f4f6;
+        color: #4b5563;
+        border: 1px solid #e5e7eb;
+    }
+    
+    .cart-button:hover {
+        background-color: #e5e7eb;
+    }
+    
+    .wishlist-button:disabled, .cart-button:disabled {
         cursor: not-allowed;
         opacity: 0.7;
     }
@@ -700,44 +922,6 @@ style.textContent = `
         font-size: 18px;
     }
     
-    .wishlist-icon-container {
-        background-color : yellow;
-        position: absolute;
-        right: 20px;
-        top: 50%;
-        transform: translateY(-50%);
-    }
-    
-    .wishlist-icon-link {
-        position: relative;
-        color: #4f46e5;
-        font-size: 24px;
-        text-decoration: none;
-        transition: color 0.3s ease;
-    }
-    
-    .wishlist-icon-link:hover {
-        color: #4338ca;
-    }
-    
-    .wishlist-counter {
-        position: absolute;
-        top: -8px;
-        padding: 20px;
-        right: 40px;
-        background-color: #ef4444;
-        color: white;
-        font-size: 16px;
-        font-weight: bold;
-        width: 20px;
-        height: 20px;
-        border-radius: 50%;
-        display: flex;
-        align-items: center;
-        justify-content: center;
-        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
-    }
-    
     @keyframes slideIn {
         from {
             transform: translateX(100%);
@@ -760,10 +944,32 @@ style.textContent = `
             left: 10px;
             max-width: none;
         }
+        
+        .header-icons {
+            right: 10px;
+        }
+        
+        .header h1 {
+            font-size: 2rem;
+        }
+        
+        .category-products {
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+        }
+    }
+    
+    @media (max-width: 480px) {
+        .header h1 {
+            font-size: 1.5rem;
+        }
+        
+        .category-products {
+            grid-template-columns: 1fr;
+        }
     }
 `;
 document.head.appendChild(style);
 </script>
 
 @endslot
-@end    
+@end
